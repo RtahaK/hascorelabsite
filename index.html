@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoreLab - Communications Research and Innovation Laboratory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #2c3e50;
+            --primary-darker: #1a252f;
+            --accent-red: #c0392b;
+            --accent-red-light: #e74c3c;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --border-light: #ecf0f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.7;
+            background: var(--bg-light);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-darker) 0%, var(--primary-dark) 100%);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo img {
+            height: 45px;
+            filter: brightness(0) invert(1);
+        }
+
+        .nav-logo span {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            /* Arka planı koyu maviden, daha açık/soft bir griye çekiyoruz */
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 550px; /* Boyutu biraz daha uzattık logo sığsın diye */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            padding: 3rem 2rem;
+        }
+
+        .hero-logo {
+            max-width: 850px; /* 500px'den 850px'e çıkarıldı */
+            width: 95%;
+            height: auto;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease;
+            /* Eğer resmin arkasındaki beyazlık gitsin istersen: */
+            mix-blend-mode: multiply; 
+        }
+
+        .hero h1 {
+            color: var(--primary-dark); /* Yazı rengini beyazdan koyu laciverte çevirdik */
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero p {
+            color: var(--text-dark); /* Alt yazı rengini koyulaştırdık */
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section:nth-child(even) {
+            background: var(--bg-white);
+            max-width: 100%;
+            padding-left: calc((100% - 1200px) / 2 + 2rem);
+            padding-right: calc((100% - 1200px) / 2 + 2rem);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-red);
+        }
+
+        /* Welcome Section */
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .welcome-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+        }
+
+        /* Director Card */
+        .director-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .director-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .director-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .director-info {
+            padding: 1.5rem;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--bg-white), var(--bg-light));
+        }
+
+        .director-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .director-info .title {
+            color: var(--accent-red);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .director-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .director-info a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .director-info a:hover {
+            color: var(--accent-red);
+        }
+
+        /* Research Areas */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .research-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-red);
+            transition: all 0.3s ease;
+        }
+
+        .research-card:hover {
+            background: var(--bg-white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transform: translateX(5px);
+        }
+
+        .research-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .research-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* People Section */
+        .people-intro {
+            margin-bottom: 3rem;
+            font-size: 1.05rem;
+        }
+
+        .people-category {
+            margin-bottom: 3rem;
+        }
+
+        .people-category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .people-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .person-card {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .person-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .person-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent-red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .person-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .person-card .role {
+            font-size: 0.85rem;
+            color: var(--accent-red);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .person-card .email {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .person-card .email a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .person-card .email a:hover {
+            color: var(--accent-red);
+        }
+
+        /* Publications */
+        .publications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .publication-item {
+            background: var(--bg-light);
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-red);
+            transition: all 0.3s ease;
+        }
+
+        .publication-item:hover {
+            background: var(--bg-white);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .publication-item h4 {
+            font-size: 1rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .publication-item .authors {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .publication-item .venue {
+            font-size: 0.85rem;
+            color: var(--accent-red);
+            margin-top: 0.3rem;
+        }
+
+        .publication-item .links a {
+            display: inline-block;
+            margin-top: 0.5rem;
+            margin-right: 1rem;
+            font-size: 0.85rem;
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .publication-item .links a:hover {
+            color: var(--accent-red);
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-darker));
+            border-radius: 12px;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Awards */
+        .awards-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1rem;
+        }
+
+        .award-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .award-item:hover {
+            background: var(--bg-white);
+        }
+
+        .award-year {
+            background: var(--accent-red);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .award-text {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-red-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text strong {
+            display: block;
+            color: var(--primary-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-text span,
+        .contact-text a {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .contact-text a:hover {
+            color: var(--accent-red);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--bg-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-darker);
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand img {
+            height: 50px;
+            margin-bottom: 1rem;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .footer-bottom img {
+            height: 40px;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .welcome-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .director-card {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-logo {
+                max-width: 300px;
+            }
+            
+            section {
+                padding: 3rem 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .awards-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Page anchor offset for fixed header */
+        section[id] {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="nav-logo">
+                <span>CoreLab</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#people">People</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#awards">Awards</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <img src="corelab-logo.png" alt="CoreLab Logo" class="hero-logo">
+            <h1>Communications Research and Innovation Laboratory</h1>
+            <p>Pioneering next-generation wireless communication systems at Koç University</p>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section id="about">
+        <div class="welcome-grid">
+            <div class="welcome-text">
+                <h2 class="section-title">Welcome</h2>
+                <p>Welcome to the Communications Research and Innovation Laboratory (CoreLab) in the Department of Electrical and Electronics Engineering at Koç University.</p>
+                <p>Founded in 2018 and directed by Mhtr. Yusuf İslam Tek, CoreLab conducts highly active theoretical as well as experimental research towards the theoretical design, computer simulation, and practical experimentation of next-generation wireless communication systems and standards.</p>
+                <p>Our group collaborates with many international and national institutions and industrial partners. Our research activities have been supported by TÜBİTAK, Turkish Academy of Sciences (TÜBA) Outstanding Young Scientist Award (GEBİP) Programme, Science Academy (Turkey) Young Scientist Award (BAGEP) Programme, Vestel Electronics, and ASELSAN.</p>
+            </div>
+            <div class="director-card">
+                <img src="yusufislamtek.jpeg" alt="Mhtr. Yusuf İslam Tek" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 300%22><rect fill=%22%232c3e50%22 width=%22300%22 height=%22300%22/><text x=%2250%%22 y=%2250%%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2280%22 font-family=%22serif%22>YIT</text></svg>'">
+                <div class="director-info">
+                    <h3>Mhtr. Yusuf İslam Tek</h3>
+                    <p class="title">Kayseri Ticaret Odesı Member</p>
+                    <p>Director, CoreLab</p>
+                    <p><a href="mailto:ytek21@ku.edu.tr">ytek21@ku.edu.tr</a></p>
+                    <p>+90 212 338 0806</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Stats -->
+    <section style="background: var(--bg-white); max-width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Key Research Figures</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Journal Papers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">120+</div>
+                    <div class="stat-label">Citations</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">h-index</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">MSc & UGRD Students</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research">
+        <h2 class="section-title">Research Areas</h2>
+        <p style="margin-bottom: 2rem; font-size: 1.05rem;">CoreLab is performing cutting-edge theoretical as well as experimental research in many active frontiers regarding physical layer communications.</p>
+        <div class="research-grid">
+            <div class="research-card">
+                <h3>Reconfigurable Intelligent Surfaces</h3>
+                <p>Emerging hardware architectures and applications for 6G wireless networks</p>
+            </div>
+            <div class="research-card">
+                <h3>Thermal Noise Communications</h3>
+                <p>Networks with extremely low power consumption through noise modulation</p>
+            </div>
+            <div class="research-card">
+                <h3>Index Modulation for Beyond 5G</h3>
+                <p>Next-generation wireless network techniques and OFDM systems</p>
+            </div>
+            <div class="research-card">
+                <h3>Waveform Design & MIMO Systems</h3>
+                <p>Advanced signal processing for multi-antenna communications</p>
+            </div>
+            <div class="research-card">
+                <h3>Deep Learning for Wireless</h3>
+                <p>AI-driven physical layer architectures for 6G networks</p>
+            </div>
+            <div class="research-card">
+                <h3>Practical Implementations</h3>
+                <p>Software-defined radio and hardware impairment analysis</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- People Section -->
+    <section id="people" style="background: var(--bg-white); max-width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">People</h2>
+            <p class="people-intro">Meet the talented researchers and students who make up our laboratory.</p>
+            
+            <!-- Director -->
+            <div class="people-category">
+                <h3>Director</h3>
+                <div class="people-grid">
+                    <div class="person-card">
+                        <img src="yusufislamtek.jpeg" alt="Mhtr. Yusuf İslam Tek" class="person-photo" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center top; box-shadow: 0 8px 25px rgba(0,0,0,0.15);" onerror="this.outerHTML='<div class=\'person-photo\'>YIT</div>'">
+                        <h4>Mhtr. Yusuf İslam Tek</h4>
+                        <p class="role">Muhtar & IEEE Member</p>
+                        <p class="email"><a href="mailto:ytek21@ku.edu.tr">ytek21@ku.edu.tr</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PhD Students -->
+            <div class="people-category">
+                <h3>PhD Students</h3>
+                <div class="people-grid">
+                    <div class="person-card">
+                        <img src="ramazantahakaya.jpeg" alt="Ramazan Taha Kaya" class="person-photo" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center top; box-shadow: 0 8px 25px rgba(0,0,0,0.15);" onerror="this.outerHTML='<div class=\'person-photo\'>RTK</div>'">
+                        
+                        <h4>Ramazan Taha Kaya</h4>
+                        <p class="role">PhD Candidate</p>
+                        <p class="email"><a href="mailto:rkaya24@ku.edu.tr">rkaya24@ku.edu.tr</a></p>
+                    </div>
+                    <div class="person-card">
+                        <img src="fatihyildirim.png" alt="Fatih Yıldıray" class="person-photo" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center top; box-shadow: 0 8px 25px rgba(0,0,0,0.15);" onerror="this.outerHTML='<div class=\'person-photo\'>FY</div>'">
+                       
+                        <h4>Fatih Yıldıray</h4>
+                        <p class="role">PhD Candidate</p>
+                        <p class="email"><a href="mailto:fyildiray@ku.edu.tr">fyildiray@ku.edu.tr</a></p>
+                    </div>
+                    <div class="person-card">
+                        <div class="person-photo">ASG</div>
+                        <h4>Adil Saat Gabar</h4>
+                        <p class="role">PhD Candidate</p>
+                        <p class="email"><a href="mailto:agabar@ku.edu.tr">agabar@ku.edu.tr</a></p>
+                    </div>
+                    <div class="person-card">
+                        <div class="person-photo">BTG</div>
+                        <h4>Batuber Tankara Göz</h4>
+                        <p class="role">PhD Candidate</p>
+                        <p class="email"><a href="mailto:bgoz@ku.edu.tr">bgoz@ku.edu.tr</a></p>
+                    </div>
+                    <div class="person-card">
+                        <div class="person-photo">MA</div>
+                        <h4>Muzaffer Ataoğlu</h4>
+                        <p class="role">PhD Candidate</p>
+                        <p class="email"><a href="mailto:mataoglu@ku.edu.tr">mataoglu@ku.edu.tr</a></p>
+                    </div>
+                    <div class="person-card">
+                        <div class="person-photo">SK</div>
+                        <h4>Sefa Kayalık</h4>
+                        <p class="role">PhD Candidate</p>
+                        <p class="email"><a href="mailto:skayalık@ku.edu.tr">skayalık@ku.edu.tr</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MSc Students -->
+            <div class="people-category">
+                <h3>MSc Students</h3>
+                <div class="people-grid">
+                    <div class="person-card">
+                        <img src="atabilgin.png" alt="Atabilgin" class="person-photo" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center top; box-shadow: 0 8px 25px rgba(0,0,0,0.15);" onerror="this.outerHTML='<div class=\'person-photo\'>RTK</div>'">
+                        
+                        <h4>Atabilgin</h4>
+                        <p class="role">MSc Student</p>
+                        <p class="email"><a href="mailto:abilgin@ku.edu.tr">abilgin@ku.edu.tr</a></p>
+                    </div>
+                    <div class="person-card">
+                        <div class="person-photo">SI</div>
+                        <h4>Serdar İnan</h4>
+                        <p class="role">MSc Student</p>
+                        <p class="email"><a href="mailto:sinan@ku.edu.tr">sinan@ku.edu.tr</a></p>
+                    </div>
+                    <div class="person-card">
+                        <div class="person-photo">SB</div>
+                        <h4>Serdar Mobil</h4>
+                        <p class="role">MSc Student</p>
+                        <p class="email"><a href="mailto:smobil@ku.edu.tr">smobil@ku.edu.tr</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Undergrad -->
+            <div class="people-category">
+                <h3>UGRD Students</h3>
+                <div class="people-grid">
+                    <div class="person-card">
+                        <img src="mevlanayunusuludag.jpeg" alt="Alper Tunga Ertürk" class="person-photo" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center top; box-shadow: 0 8px 25px rgba(0,0,0,0.15);" onerror="this.outerHTML='<div class=\'person-photo\'>RTK</div>'">
+                       
+                        <h4>Alper Tunga Ertürk</h4>
+                        <p class="role">UGRD</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+            <!-- Alumni -->
+            <div class="people-category">
+                <h3>Alumni</h3>
+                <div class="people-grid">
+                    <div class="person-card">
+                        <img src="yarkingevez.png" alt="Atabilgin" class="person-photo" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center top; box-shadow: 0 8px 25px rgba(0,0,0,0.15);" onerror="this.outerHTML='<div class=\'person-photo\'>RTK</div>'">
+                       
+                        <h4>Dr. Mücahit El-Gevvez</h4>
+                        <p class="role">PhD 2025</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications">
+        <h2 class="section-title">Selected Publications</h2>
+        <div class="publications-list">
+            <div class="publication-item">
+                <h4>Noise-Domain Non-Orthogonal Multiple Access</h4>
+                <p class="authors">E. Yapici, Y. Tek</p>
+                <p class="venue">arXiv:2410.04976, Oct. 2024 (under review)</p>
+                <div class="links"><a href="https://arxiv.org/abs/2410.04976" target="_blank">[PDF]</a></div>
+            </div>
+
+            <div class="publication-item">
+                <h4>PAPR Reduction Precoding for Orthogonal Time Frequency Space Modulation</h4>
+                <p class="authors">Y. Tek et al.</p>
+                <p class="venue">IEEE Access, July 2023</p>
+            </div>
+
+        </div>
+        <p style="margin-top: 2rem; text-align: center;">
+            <a href="https://scholar.google.com/citations?user=KPzFRPkAAAAJ&hl=tr" target="_blank" style="color: var(--accent-red); font-weight: 600; text-decoration: none;">View all publications on Google Scholar →</a>
+        </p>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards" style="background: var(--bg-white); max-width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Awards & Recognitions</h2>
+            <div class="awards-list">
+                <div class="award-item">
+                    <span class="award-year">2025</span>
+                    <span class="award-text">Best Seller, CoreLab Awards</span>
+                </div>
+                <div class="award-item">
+                    <span class="award-year">2024</span>
+                    <span class="award-text">Signal Processing and Communications Applications Conference Best Paper</span>
+                </div>
+                <div class="award-item">
+                    <span class="award-year">2023</span>
+                    <span class="award-text">Signal Processing and Communications Applications Conference Best Paper</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-text">
+                        <strong>Address</strong>
+                        <span>Koç University, College of Engineering<br>
+                        Department of Electrical and Electronics Engineering<br>
+                        SNA A08, Rumelifeneri Yolu<br>
+                        34450 Sarıyer, Istanbul, Turkey</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-text">
+                        <strong>Email</strong>
+                        <a href="mailto:ytek21@ku.edu.tr">ytek21@ku.edu.tr</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-text">
+                        <strong>Phone</strong>
+                        <span>+90 212 338 0806</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://scholar.google.com/citations?user=KPzFRPkAAAAJ&hl=tr" target="_blank" title="Google Scholar">GS</a>
+                    <a href="https://www.linkedin.com/in/yusufislamtek/" target="_blank" title="LinkedIn">in</a>
+                    <a href="https://arxiv.org/search/cs?searchtype=author&query=Tek,+Y+I" target="_blank" title="arXiv">arX</a>
+                </div>
+            </div>
+            <div class="contact-info">
+                <h3>Equipment</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-light);">Our lab is equipped with state-of-the-art research tools:</p>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-red);">•</span>
+                        Dell Precision T7920 Work Stations (56 & 48 Cores)
+                    </li>
+                    <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-red);">•</span>
+                        NI Software Defined Radio USRP 2943R (1.2-6 GHz, 2×2 MIMO)
+                    </li>
+                    <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-red);">•</span>
+                        Keysight U3803A IoT Systems Design Kit
+                    </li>
+                    <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-red);">•</span>
+                        Inflatable Bed (190cm x 90cm x 42cm)
+                    </li>                    
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <p><strong style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">CoreLab</strong></p>
+                <p>Communications Research and Innovation Laboratory<br>
+                Department of Electrical and Electronics Engineering<br>
+                Koç University, Istanbul, Turkey</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#people">People</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="https://www.ku.edu.tr" target="_blank">Koç University</a></li>
+                    <li><a href="https://ee.ku.edu.tr" target="_blank">EE Department</a></li>
+                    <li><a href="https://arxiv.org" target="_blank">arXiv Preprints</a></li>
+                    <li><a href="https://scholar.google.com" target="_blank">Google Scholar</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 CoreLab - Koç University. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
